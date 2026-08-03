@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native';
 
-export const Home: React.FC = () => {
+export const HomeScreen: React.FC = () => {
   return (
     <View>
       <Text>Home Screen</Text>
