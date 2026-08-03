@@ -10,7 +10,7 @@ const AddPlaceholderButton: React.FC<TouchableOpacityProps> = ({ onPress }) => {
       activeOpacity={0.8}
       className="-top-10 flex-1 items-center justify-center"
     >
-      <View className="w-16 h-16 rounded-full bg-purple-700 border-4 border-white  items-center justify-center elevation-md">
+      <View className="w-20 h-20 rounded-full bg-[#6D28D9] border-4 border-white  items-center justify-center">
         <PlayIcon color={'white'} size={24} />
       </View>
     </TouchableOpacity>
@@ -31,11 +31,9 @@ export function TabNavigator() {
             tabBarStyle: {
               height: 72,
               backgroundColor: '#FFFFFF',
-              elevation: 12,
-              borderTopLeftRadius: 20,
-              borderTopRightRadius: 20,
+              padding: 12,
             },
-            tabBarActiveTintColor: '#7C3AED',
+            tabBarActiveTintColor: '#6D28D9',
             tabBarInactiveTintColor: '#9CA3AF',
           };
         }}

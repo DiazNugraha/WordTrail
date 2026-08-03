@@ -15,7 +15,7 @@ const BottomActionWrapper: React.FC<Props> = ({ children, actions }) => {
       >
         {children}
       </ScrollView>
-      <View className="mb-0 bg-white w-full p-3 flex flex-row justify-evenly">
+      <View className="mb-0 bg-white w-full p-3 flex flex-row justify-around h-[72px]">
         {actions}
       </View>
     </View>
