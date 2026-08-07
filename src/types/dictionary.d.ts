@@ -5,12 +5,8 @@ interface IMeaningsItem {
   synonyms: string[];
 }
 
-interface IDictionaryItem {
+interface IDictionaryResponse {
   license: { name: string; url: string };
   meanings: IMeaningsItem[];
   word: string;
-}
-
-interface IDictionaryResponse {
-  _z: IDictionaryItem[];
 }

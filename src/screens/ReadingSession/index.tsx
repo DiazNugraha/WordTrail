@@ -56,11 +56,15 @@ export const ReadingSessionScreen: React.FC = () => {
       `https://api.dictionaryapi.dev/api/v2/entries/en/${payload}`,
     );
     console.log('new', fetchDataResponse);
-    if (fetchDataResponse.ok) {
-      console.log('fetchDataResponse', fetchDataResponse.json());
-    }
+    if (!fetchDataResponse.ok)
+      return console.error('Failed to fetch dictionaryapi');
 
-    newEntries[newEntries.length - 1].meaning = '';
+    const data: IDictionaryResponse[] = await fetchDataResponse.json();
+
+    if (data.length < 1) return console.error('Response data empty');
+
+    newEntries[newEntries.length - 1].meaning =
+      data[0].meanings[0].definitions[0].definition;
     formik.setFieldValue('entries', newEntries);
   };
 
