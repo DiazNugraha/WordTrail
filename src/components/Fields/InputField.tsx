@@ -13,6 +13,7 @@ type InputFieldProp = {
   required?: boolean;
   maxLength?: number;
   disabled?: boolean;
+  autofocus?: boolean;
 };
 
 const InputField: React.FC<InputFieldProp> = ({
@@ -26,6 +27,7 @@ const InputField: React.FC<InputFieldProp> = ({
   required,
   maxLength,
   disabled = false,
+  autofocus = false,
 }) => {
   const [field, meta, helpers] = useField(name);
   const isNumeric = type === 'number';
@@ -58,6 +60,7 @@ const InputField: React.FC<InputFieldProp> = ({
             helpers.setValue(num);
           }
         }}
+        autoFocus={autofocus}
         onBlur={() => helpers.setTouched(true)}
         placeholder={placeholder}
         placeholderTextColor="#6b7280"

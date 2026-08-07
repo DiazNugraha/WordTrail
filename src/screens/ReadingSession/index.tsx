@@ -1,7 +1,7 @@
 import { BottomActionWrapper } from '@/components';
 import { Formik, FormikProps, FormikValues } from 'formik';
 import { DeleteIcon, PencilIcon, ListPlusIcon } from 'lucide-react-native';
-import React, { JSX, useRef } from 'react';
+import React, { JSX, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import * as yup from 'yup';
 import ReadingSessionForm from './Form';
@@ -30,6 +30,7 @@ export type IReadingSessionSchema = yup.InferType<typeof readingSessionSchema>;
 
 export const ReadingSessionScreen: React.FC = () => {
   const formikRef = useRef<FormikProps<FormikValues>>(null);
+  const [focusIndex, setFocusIndex] = useState<number>(0);
 
   const handleAddNewRow = () => {
     const formik = formikRef.current;
@@ -45,6 +46,8 @@ export const ReadingSessionScreen: React.FC = () => {
     newEntries[newEntries.length - 1].meaning = '';
 
     formik.setFieldValue('entries', newEntries);
+
+    setFocusIndex(newEntries.length - 1);
   };
 
   const handleInsertValue = async () => {
@@ -94,7 +97,7 @@ export const ReadingSessionScreen: React.FC = () => {
           onSubmit={() => {}}
           innerRef={formikRef}
         >
-          <ReadingSessionForm />
+          <ReadingSessionForm focusIndex={focusIndex} />
         </Formik>
       </View>
     </BottomActionWrapper>
