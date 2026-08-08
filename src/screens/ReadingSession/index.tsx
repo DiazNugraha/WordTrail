@@ -12,8 +12,8 @@ const readingSessionSchema = yup.object({
     .array()
     .of(
       yup.object({
-        word: yup.string().required(),
-        meaning: yup.string().required(),
+        word: yup.string(),
+        meaning: yup.string(),
       }),
     )
     .required()
@@ -58,7 +58,7 @@ export const ReadingSessionScreen: React.FC = () => {
     const fetchDataResponse = await fetch(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${payload}`,
     );
-    console.log('new', fetchDataResponse);
+
     if (!fetchDataResponse.ok)
       return console.error('Failed to fetch dictionaryapi');
 
@@ -69,10 +69,30 @@ export const ReadingSessionScreen: React.FC = () => {
     newEntries[newEntries.length - 1].meaning =
       data[0].meanings[0].definitions[0].definition;
     formik.setFieldValue('entries', newEntries);
+
+    handleAddNewRow();
+  };
+
+  const handleRemoveLastRow = async () => {
+    const formik = formikRef.current;
+    if (!formik) return;
+    let newEntries = [...formik.values.entries].slice(
+      0,
+      formik.values.entries.length - 1,
+    );
+
+    setFocusIndex(newEntries.length - 1);
+
+    formik.setFieldValue('entries', newEntries);
   };
 
   const actions: JSX.Element[] = [
-    <DeleteIcon key={1} color={'#6D28D9'} size={24} />,
+    <DeleteIcon
+      key={1}
+      color={'#6D28D9'}
+      size={24}
+      onPress={handleRemoveLastRow}
+    />,
     <Pressable
       key={2}
       className={`-top-10 w-20 h-20 rounded-full items-center justify-center bg-[#6D28D9] border-4 border-white`}
