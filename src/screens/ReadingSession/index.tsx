@@ -13,7 +13,12 @@ const readingSessionSchema = yup.object({
     .of(
       yup.object({
         word: yup.string(),
-        meaning: yup.string(),
+        meanings: yup.array().of(
+          yup.object({
+            partOfSpeech: yup.string(),
+            definition: yup.string(),
+          }),
+        ),
       }),
     )
     .required()
@@ -21,12 +26,22 @@ const readingSessionSchema = yup.object({
     .default([
       {
         word: '',
-        meaning: '',
+        meanings: [],
       },
     ]),
 });
 
 export type IReadingSessionSchema = yup.InferType<typeof readingSessionSchema>;
+
+type IEntry = {
+  word: string;
+  meanings: IMeaning[];
+};
+
+type IMeaning = {
+  partOfSpeech: string;
+  definition: string;
+};
 
 export const ReadingSessionScreen: React.FC = () => {
   const formikRef = useRef<FormikProps<FormikValues>>(null);
@@ -53,7 +68,7 @@ export const ReadingSessionScreen: React.FC = () => {
   const handleInsertValue = async () => {
     const formik = formikRef.current;
     if (!formik) return;
-    let newEntries = [...formik.values.entries];
+    let newEntries: IEntry[] = [...formik.values.entries];
     const payload = newEntries[newEntries.length - 1].word;
     const fetchDataResponse = await fetch(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${payload}`,
@@ -66,8 +81,15 @@ export const ReadingSessionScreen: React.FC = () => {
 
     if (data.length < 1) return console.error('Response data empty');
 
-    newEntries[newEntries.length - 1].meaning =
-      data[0].meanings[0].definitions[0].definition;
+    const meanings: IMeaning[] = data[0].meanings?.map(d => {
+      return {
+        partOfSpeech: d.partOfSpeech,
+        definition: d.definitions[0].definition,
+      };
+    });
+
+    newEntries[newEntries.length - 1].meanings = meanings;
+
     formik.setFieldValue('entries', newEntries);
 
     handleAddNewRow();
