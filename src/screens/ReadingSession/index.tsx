@@ -67,9 +67,14 @@ export const ReadingSessionScreen: React.FC = () => {
 
   const handleInsertValue = async () => {
     const formik = formikRef.current;
+
     if (!formik) return;
+
     let newEntries: IEntry[] = [...formik.values.entries];
     const payload = newEntries[newEntries.length - 1].word;
+
+    if (!payload) return;
+
     const fetchDataResponse = await fetch(
       `https://api.dictionaryapi.dev/api/v2/entries/en/${payload}`,
     );
@@ -108,6 +113,15 @@ export const ReadingSessionScreen: React.FC = () => {
     formik.setFieldValue('entries', newEntries);
   };
 
+  const handleRemoveByIndex = (indexTarget: number) => {
+    const formik = formikRef.current;
+    if (!formik) return;
+    let newEntries = [...formik.values.entries].filter(
+      (_, index) => index !== indexTarget,
+    );
+    formik.setFieldValue('entries', newEntries);
+  };
+
   const actions: JSX.Element[] = [
     <DeleteIcon
       key={1}
@@ -139,7 +153,10 @@ export const ReadingSessionScreen: React.FC = () => {
           onSubmit={() => {}}
           innerRef={formikRef}
         >
-          <ReadingSessionForm focusIndex={focusIndex} />
+          <ReadingSessionForm
+            focusIndex={focusIndex}
+            onRemove={handleRemoveByIndex}
+          />
         </Formik>
       </View>
     </BottomActionWrapper>
